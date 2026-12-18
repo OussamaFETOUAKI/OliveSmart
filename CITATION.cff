@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Si vous réutilisez ces artefacts pédagogiques, citez ce projet et les fournisseurs des données."
+type: software
+title: "OliveSmart : prévision multi-horizon d'une ETc proxy pour l'étude de l'irrigation"
+version: 0.1.0
+date-released: 2026-12-18
+authors:
+  - family-names: FETOUAKI
+    given-names: Oussama
+  - family-names: RAFIK
+    given-names: Hamza
+abstract: "Benchmark pédagogique de régression sur des données météorologiques publiques. Les résultats ne valident pas une dose optimale d'irrigation sur le terrain."
+repository-code: "https://github.com/OussamaFETOUAKI/OliveSmart"

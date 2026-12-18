@@ -1,0 +1,10 @@
+{
+  "versioned_model_paths": [
+    "results/public_proxy_v1/horizon_3j/regression/GRU.keras",
+    "results/public_proxy_v1/horizon_7j/regression/XGBoost.joblib",
+    "results/public_proxy_v1/horizon_14j/regression/XGBoost.joblib"
+  ],
+  "original_benchmark_models": 27,
+  "original_external_reproduction_checks": 27,
+  "note": "Git tracks the three validation-selected models, preprocessing files and all primary CSV predictions, metrics and histories. Remaining model weights and generated PNG files stay in the complete local archive and are not distributed by this Git repository. The original 27-model manifests describe that full archived run."
+}

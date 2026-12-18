@@ -1,0 +1,130 @@
+{
+  "chosen_on_validation": {
+    "regression": "XGBoost"
+  },
+  "models": {
+    "regression": [
+      {
+        "name": "Baseline",
+        "dl": false,
+        "fit_s": 0.0065821540001707035,
+        "search_s": 0.0065821540001707035,
+        "hp": {},
+        "budget": null,
+        "epochs": null,
+        "objective": 1.3274981247551754
+      },
+      {
+        "name": "RandomForest",
+        "dl": false,
+        "fit_s": 92.25753455799986,
+        "search_s": 554.5062338069997,
+        "hp": {
+          "n_estimators": 200,
+          "max_depth": 8,
+          "min_samples_leaf": 2
+        },
+        "budget": null,
+        "epochs": null,
+        "objective": 0.5231124674799449
+      },
+      {
+        "name": "XGBoost",
+        "dl": false,
+        "fit_s": 0.6070091670003421,
+        "search_s": 4.611671808000665,
+        "hp": {
+          "n_estimators": 200,
+          "max_depth": 3,
+          "learning_rate": 0.03
+        },
+        "budget": null,
+        "epochs": null,
+        "objective": 0.4925894974466548
+      },
+      {
+        "name": "LightGBM",
+        "dl": false,
+        "fit_s": 2.7172739679999722,
+        "search_s": 22.791264864000368,
+        "hp": {
+          "n_estimators": 200,
+          "num_leaves": 15,
+          "learning_rate": 0.03
+        },
+        "budget": null,
+        "epochs": null,
+        "objective": 0.5049272691329147
+      },
+      {
+        "name": "FAO56-persistance",
+        "dl": false,
+        "fit_s": 0.002338297000278544,
+        "search_s": 0.002338297000278544,
+        "hp": {},
+        "budget": null,
+        "epochs": null,
+        "objective": 0.684580931580602
+      },
+      {
+        "name": "FAO56-XGBoost",
+        "dl": false,
+        "fit_s": 0.6254932299998472,
+        "search_s": 4.657943422999779,
+        "hp": {
+          "n_estimators": 200,
+          "max_depth": 3,
+          "learning_rate": 0.03
+        },
+        "budget": null,
+        "epochs": null,
+        "objective": 0.520110470148683
+      },
+      {
+        "name": "LSTM",
+        "dl": true,
+        "fit_s": 77.61121446800007,
+        "hp": {
+          "units": 128,
+          "dropout": 0.3,
+          "learning_rate": 0.0001
+        },
+        "budget": 50,
+        "epochs": 47,
+        "objective": 0.5016044689577039,
+        "history": "LSTM_e50_t2",
+        "search_s": 475.69331866699986
+      },
+      {
+        "name": "GRU",
+        "dl": true,
+        "fit_s": 59.899809179999465,
+        "hp": {
+          "units": 128,
+          "dropout": 0.3,
+          "learning_rate": 0.0001
+        },
+        "budget": 50,
+        "epochs": 35,
+        "objective": 0.4967684185759133,
+        "history": "GRU_e50_t2",
+        "search_s": 410.8050664800003
+      },
+      {
+        "name": "CNN-LSTM",
+        "dl": true,
+        "fit_s": 56.53752230000009,
+        "hp": {
+          "units": 128,
+          "dropout": 0.3,
+          "learning_rate": 0.0001
+        },
+        "budget": 50,
+        "epochs": 29,
+        "objective": 0.5222699575410648,
+        "history": "CNN-LSTM_e50_t2",
+        "search_s": 372.1175526540019
+      }
+    ]
+  }
+}

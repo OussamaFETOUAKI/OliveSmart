@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "1310668ec281c39c12485ca309648b4c2229f3aa2e84044ee37539c864b8f5c0",
+  "training_data_sha256": "2cb6d9477e9c671fbc4939250ee9e0e9699d6759d11c02b85ed38d193f039345",
+  "horizons": [
+    {
+      "horizon": 3,
+      "chosen": "GRU",
+      "dl_trials": 27,
+      "metric_rows": 36
+    },
+    {
+      "horizon": 7,
+      "chosen": "XGBoost",
+      "dl_trials": 27,
+      "metric_rows": 36
+    },
+    {
+      "horizon": 14,
+      "chosen": "XGBoost",
+      "dl_trials": 27,
+      "metric_rows": 36
+    }
+  ]
+}

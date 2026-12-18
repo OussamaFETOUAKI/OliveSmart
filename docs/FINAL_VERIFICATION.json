@@ -1,0 +1,67 @@
+{
+  "training": "Completed on Colab GPU; original cloud outputs retained",
+  "external": "Frozen inference on local CPU; no fitting or selection",
+  "training_data_sha256": "2cb6d9477e9c671fbc4939250ee9e0e9699d6759d11c02b85ed38d193f039345",
+  "external_data_sha256": "a900c0ccef10109b86da5d28475c1e4bef3384ecfdd2e4bcac9cc49fa161925b",
+  "dl_trials": 81,
+  "models": 27,
+  "primary_metric_rows": 108,
+  "external_metric_rows": 108,
+  "reproduced_models": 27,
+  "reproduction_max_delta_mm_day": 2.637762451129788e-06,
+  "selected_on_validation": [
+    {
+      "horizon_days": 3,
+      "model": "GRU",
+      "test_MAE": 0.4765636679153265,
+      "test_RMSE": 0.6252285730422656,
+      "test_R2": 0.8419215972411129
+    },
+    {
+      "horizon_days": 7,
+      "model": "XGBoost",
+      "test_MAE": 0.5325780698557933,
+      "test_RMSE": 0.6818271384183133,
+      "test_R2": 0.8124071880715962
+    },
+    {
+      "horizon_days": 14,
+      "model": "XGBoost",
+      "test_MAE": 0.5538770217147507,
+      "test_RMSE": 0.713350503428109,
+      "test_R2": 0.7942462310898273
+    }
+  ],
+  "model_sha256": {
+    "results/public_proxy_v1/horizon_3j/regression/Baseline.joblib": "be2e510616e1af4b7995f907605f78a4614b7b5146ccc2a5e61025204c47ff52",
+    "results/public_proxy_v1/horizon_3j/regression/CNN-LSTM.keras": "22411f40a41a68a31fdb0ff4314e169a7f654e1d993091e3774cf347f7845219",
+    "results/public_proxy_v1/horizon_3j/regression/FAO56-persistance.joblib": "315049fb78ca7beb9209cc20a49c54d300886fbbca2502cf21eaa2c395e7e896",
+    "results/public_proxy_v1/horizon_3j/regression/FAO56-XGBoost.joblib": "41af5efad1ea12895e8376a82b684cc1c34fcae5702a02c798646908c35e2fa5",
+    "results/public_proxy_v1/horizon_3j/regression/GRU.keras": "e2b3bca2c9f04460451ce8b7b0a1cc1caf32055a817ebb6fc564fbc8816f444d",
+    "results/public_proxy_v1/horizon_3j/regression/LightGBM.joblib": "675c4e395423bb8cd43a9522284e5661605b6790f556893333c59f70f968df42",
+    "results/public_proxy_v1/horizon_3j/regression/LSTM.keras": "c0fa8c938804c0ef05ebb18bcf5635a6fa8273cbe97a68b15399579ea1eb9608",
+    "results/public_proxy_v1/horizon_3j/regression/RandomForest.joblib": "9a4b8955506bb8a3c3ef7ea225b6998e8e139f56bb57e44595806d7270eafe8a",
+    "results/public_proxy_v1/horizon_3j/regression/XGBoost.joblib": "497636967fa89a1a3e82dc62b2e9adb855c35f3518300ea3b32d6a072fb3fb10",
+    "results/public_proxy_v1/horizon_7j/regression/Baseline.joblib": "1ab2c8c879ffed22b4bf007ff05994ebeb38657f7a219aa67d5966aa7607b429",
+    "results/public_proxy_v1/horizon_7j/regression/CNN-LSTM.keras": "a7b4452834559020d10085a0437ab338815706bb41d498caad755c895a55e6f4",
+    "results/public_proxy_v1/horizon_7j/regression/FAO56-persistance.joblib": "315049fb78ca7beb9209cc20a49c54d300886fbbca2502cf21eaa2c395e7e896",
+    "results/public_proxy_v1/horizon_7j/regression/FAO56-XGBoost.joblib": "42f5f54f3315a0f57b54613f282c20f6dc8ad116e1f63f10c1754a8f47281164",
+    "results/public_proxy_v1/horizon_7j/regression/GRU.keras": "c0c9674d9ef9d3484e850e3c23d49f1fa37f44d502583f151b8d376c87301d7b",
+    "results/public_proxy_v1/horizon_7j/regression/LightGBM.joblib": "5f0d39e8ef27ce3b06772847077265cf12077f02497c44337c3c7d760696a0fd",
+    "results/public_proxy_v1/horizon_7j/regression/LSTM.keras": "0e11224be0f678156623e8b426aa9a27da28e49151b1c7664a2d60061abfe6ac",
+    "results/public_proxy_v1/horizon_7j/regression/RandomForest.joblib": "f14b1391b3dbef120c8e5ab5a3df71e24e44c0b894882f67711ee24c57cb1d61",
+    "results/public_proxy_v1/horizon_7j/regression/XGBoost.joblib": "b4e7736708036b615961d84db7bf2e279aa89e0251bd726a8b41f7339651d487",
+    "results/public_proxy_v1/horizon_14j/regression/Baseline.joblib": "3dda8d4984eb486a79bb20ed21e3de822cdb723e1888aaa922deb557b351d74c",
+    "results/public_proxy_v1/horizon_14j/regression/CNN-LSTM.keras": "2a56b58b9e1b4f0ea06cb05994849054f3526edd13540da8e856830eb1c79866",
+    "results/public_proxy_v1/horizon_14j/regression/FAO56-persistance.joblib": "315049fb78ca7beb9209cc20a49c54d300886fbbca2502cf21eaa2c395e7e896",
+    "results/public_proxy_v1/horizon_14j/regression/FAO56-XGBoost.joblib": "79488e4a0b3ad5f87581c75da2e48b9163e9433b851526bbc98de86e119c1dd2",
+    "results/public_proxy_v1/horizon_14j/regression/GRU.keras": "e4b6d30b35460161a753f4594c5dcd2c7968263618234c848653ce7173b4c000",
+    "results/public_proxy_v1/horizon_14j/regression/LightGBM.joblib": "1b058ba8c6ddaa4b3eac1401ef2bfb094dbbdd8daeb834c5843ea08699c7c94c",
+    "results/public_proxy_v1/horizon_14j/regression/LSTM.keras": "b6d40f08ff166cda53ec908f38d2f9970217488e930548bc64407e28c941bdc3",
+    "results/public_proxy_v1/horizon_14j/regression/RandomForest.joblib": "2e02334ea0838245a491f207a7f745398a2ba59df8b43b495a0e8e184586c037",
+    "results/public_proxy_v1/horizon_14j/regression/XGBoost.joblib": "56d7d3d3f4a73e73045d7c49570cd0d195f66115a5e3d2f34d377599d0f43964"
+  },
+  "notebook_cells": 23,
+  "report_pages": 4,
+  "limits": "ETc climate proxies with assumed Kc=0.65; no optimal irrigation labels or measured farms."
+}

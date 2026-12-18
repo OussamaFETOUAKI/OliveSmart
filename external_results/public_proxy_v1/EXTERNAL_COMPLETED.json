@@ -1,0 +1,31 @@
+{
+  "rows": 108,
+  "model_checks": 27,
+  "no_fitting": true,
+  "external_data_sha256": "a900c0ccef10109b86da5d28475c1e4bef3384ecfdd2e4bcac9cc49fa161925b",
+  "n_daily_site_records": 2004,
+  "period": [
+    "2026-01-01",
+    "2026-11-30"
+  ],
+  "references": [
+    "ERA5-Seamless + own FAO56 ET0",
+    "FAO WaPOR daily RET"
+  ],
+  "note": "ETc proxies with fixed hypothetical Kc=0.65; not optimal irrigation; no operational publication-latency simulation.",
+  "inference_hardware": {
+    "tensorflow": [
+      "CPU"
+    ],
+    "trees": "CPU"
+  },
+  "reproduction_note": "100 archived Colab test predictions per model reproduced within 1e-4 mm/day",
+  "versions": {
+    "tensorflow": "2.21.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.0.2",
+    "lightgbm": "4.6.0"
+  }
+}
