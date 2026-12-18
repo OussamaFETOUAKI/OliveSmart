@@ -1,6 +1,6 @@
 # OliveSmart - Estimation intelligente des besoins en irrigation
 
-**Oussama FETOUAKI et Hamza RAFIK**
+**[Oussama FETOUAKI](https://github.com/OussamaFETOUAKI) et [Hamza RAFIK](https://github.com/hamza-rafik)**
 
 Projet pédagogique de prévision de l’ETc à **3, 7 et 14 jours**, avec comparaison de modèles classiques, temporels et hybrides. Le dépôt contient le code, les données, les modèles entraînés, les résultats, le notebook, la présentation et l’article avec son code Overleaf.
 
@@ -17,6 +17,7 @@ Projet pédagogique de prévision de l’ETc à **3, 7 et 14 jours**, avec compa
 | Présentation de soutenance, centrée sur 3 jours | [PowerPoint](presentation/OliveSmart_FETOUAKI_RAFIK.pptx) |
 | Synthèse des trois horizons | [Rapport de quatre pages](article/rapport_comparatif_4_pages.pdf) |
 | Contrôle des résultats | [Script de vérification](scripts/verify_results.py) |
+| Préparer la discussion scientifique | [Guide de lecture des résultats](docs/LECTURE_DES_RESULTATS.md) |
 
 ## Données et protocole
 
