@@ -1,14 +1,69 @@
-# OliveSmart - Estimation intelligente des besoins en irrigation
+# OliveSmart
 
-**[Oussama FETOUAKI](https://github.com/OussamaFETOUAKI) et [Hamza RAFIK](https://github.com/hamza-rafik)**
+**Prévision des besoins en eau de l’olivier à 3, 7 et 14 jours**
 
-- [Application Spring Boot et installation](application/README.md)
-- [Lanceur Windows](Lancer-OliveSmart.bat) et [vidéo de démonstration MP4](presentation/OliveSmart_Demonstration.mp4)
-- [Résultats, graphiques et modèles Kaggle](kaggle/benchmark_gpu_v1/README.md) et [notebook Kaggle](kaggle/OliveSmart_Kaggle_GPU_Light.ipynb)
+Projet pédagogique OLV-3 développé par [Oussama FETOUAKI](https://github.com/OussamaFETOUAKI) et [Hamza RAFIK](https://github.com/hamza-rafik). OliveSmart combine un benchmark de prévision de l’évapotranspiration de la culture (ETc) avec une application locale pour comparer les modèles, rejouer une prédiction et suivre les apports d’irrigation.
 
-### Résultats Kaggle sur le test
+**[Démarrage Windows](#démarrage-rapide) · [Architecture](#architecture) · [Résultats Kaggle](#résultats-kaggle) · [Documentation](#documentation-et-citation)**
 
-La campagne GPU a traité 52 608 observations issues de 12 sites météo. Le modèle de chaque horizon a été choisi sur la MAE de validation.
+[![Dashboard OliveSmart affichant les résultats du benchmark Kaggle à 3 jours](docs/olivesmart-dashboard.png)](presentation/OliveSmart_Demonstration.mp4)
+
+[▶ Voir la démonstration, 49 secondes](presentation/OliveSmart_Demonstration.mp4)
+
+## Fonctionnalités
+
+- **Comparer les modèles** par horizon à l’aide des métriques du test, des temps de calcul, des courbes d’apprentissage et des prédictions.
+- **Rejouer une prévision historique** avec le modèle Kaggle retenu et son prétraitement enregistrés.
+- **Suivre une parcelle** avec les données météo, les mesures de sol saisies et un journal des apports. Le service applique des contrôles de fraîcheur, de cohérence et d’approbation agronomique.
+
+## Démarrage rapide
+
+**Prérequis Windows** · Git, Chrome, Python 3.13 et JDK 17 ou supérieur. Le dépôt inclut Maven Wrapper et les trois modèles Kaggle nécessaires à l’inférence.
+
+Dans PowerShell, exécuter une fois les commandes suivantes. Utiliser le chemin de votre JDK installé pour `JAVA_HOME`. Si ce chemin diffère de celui indiqué, définir aussi `JAVA_HOME` dans les variables utilisateur de Windows pour les prochains lancements par double-clic.
+
+```powershell
+git clone https://github.com/OussamaFETOUAKI/OliveSmart.git
+cd OliveSmart
+$env:JAVA_HOME = 'C:\Program Files\Java\jdk-23'
+python -m venv application/.venv
+.\application\.venv\Scripts\python.exe -m pip install -r application/ai-worker/requirements.txt
+.\application\backend\mvnw.cmd -f application/backend/pom.xml package
+```
+
+Double-cliquer sur [Lancer-OliveSmart.bat](Lancer-OliveSmart.bat), ou exécuter `.\Lancer-OliveSmart.bat` depuis PowerShell. Le lanceur attend que les services soient prêts, puis ouvre [le dashboard connecté dans Chrome](http://localhost:8080/?connect=local) avec la clé de développement. Laisser la fenêtre du lanceur ouverte pendant l’utilisation.
+
+Dans **Tester le modèle**, choisir **7 jours**, puis cliquer sur **Exécuter l’inférence** pour rejouer une prédiction d’ETc avec XGBoost.
+
+Pour arrêter les services, exécuter `.\application\scripts\stop-local.ps1` dans un autre terminal. Les options Docker Compose et la configuration d’une clé API personnalisée sont décrites dans le [guide de l’application](application/README.md).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[Dashboard web] --> Gateway[Gateway Spring Boot · 8080]
+    Gateway --> Services[Cinq services métier Spring Boot]
+    Gateway --> Worker[Worker Python et FastAPI · 8090]
+    Services --> DB[(H2 en local · PostgreSQL avec Compose)]
+    Services --> Worker
+    Worker --> Models[Bundles Kaggle à 3, 7 et 14 jours]
+    Worker --> NASA[NASA POWER]
+```
+
+Les cinq services gèrent la météo, les profils et sondes de sol, le bilan hydrique, les recommandations et le journal des apports. Le worker exécute l’inférence à partir des trois bundles publiés et fournit au dashboard les métriques et graphiques du benchmark. [Schéma détaillé et configurations](application/README.md)
+
+| Composant | Technologies |
+|---|---|
+| Application et API REST | Java 17, Spring Boot 3.5, Maven Wrapper |
+| Worker IA | Python 3.13, FastAPI, scikit-learn, LightGBM, XGBoost |
+| Entraînement et expérimentation | TensorFlow/Keras, notebooks Jupyter, Kaggle GPU |
+| Persistance et exécution | H2 sous Windows, PostgreSQL avec Docker Compose |
+
+## Résultats Kaggle
+
+La campagne `389709360` a tourné sur deux GPU T4. Le dataset assemble **52 608 observations** de NASA POWER et d’ERA5-Seamless sur **12 sites météo marocains**, de 2020 à 2025. Neuf modèles sont comparés, dont les réseaux LSTM, GRU et CNN-LSTM et les références physiques. La séparation est chronologique et quatre sites sont réservés à l’évaluation géographique.
+
+La MAE de validation détermine le modèle retenu avant l’évaluation finale. Le tableau présente ses scores sur le **test chronologique**.
 
 | Horizon | Modèle retenu | MAE (mm/j) | RMSE (mm/j) | R² |
 |---|---|---:|---:|---:|
@@ -16,133 +71,40 @@ La campagne GPU a traité 52 608 observations issues de 12 sites météo. Le mod
 | 7 jours | XGBoost | 0,464 | 0,607 | 0,829 |
 | 14 jours | LightGBM | 0,464 | 0,612 | 0,826 |
 
-Projet pédagogique de prévision de l’ETc à **3, 7 et 14 jours**, avec comparaison de modèles classiques, temporels et hybrides. Le dépôt contient le code, les données, les modèles entraînés, les résultats, le notebook, la présentation et l’article avec son code Overleaf.
+**Portée scientifique.** La cible est une ETc journalière estimée à partir de `0,65 × ET₀` selon FAO-56. Les points météo servent à évaluer la prévision de cette cible. La validation d’une dose réelle, d’une économie d’eau ou d’un effet sur le rendement nécessite des mesures sur des parcelles instrumentées. [Résultats complets, rapports, modèles et attribution des données](kaggle/benchmark_gpu_v1/README.md)
 
-> La météo est réelle. La cible est un **proxy ETc = 0,65 × ET0 FAO-56**, avec Kc constant supposé. La validation d’une dose d’irrigation, d’une économie d’eau ou d’un effet sur le rendement nécessite des mesures de parcelles. Les sections historiques ci-dessous décrivent le benchmark précédent à six sites météo.
+## API et vérification
 
-## Lire le projet
+La gateway sert le dashboard et les routes `/api/` sur le port `8080`. Le [Swagger du worker IA](http://127.0.0.1:8090/docs) est disponible lorsque l’application tourne. Les requêtes d’inférence protégées utilisent l’en-tête `X-API-Key`.
 
-| Ressource | Accès |
+| Route de la gateway | Usage |
 |---|---|
-| Notebook pédagogique, sorties déjà visibles | [30 cellules : code, résultats et graphiques](notebook/OliveSmart_Irrigation_FETOUAKI_RAFIK.ipynb) |
-| Notebook GPU complet avec phase externe | [Google Colab](notebook/OliveSmart_Colab_GPU_complet.ipynb) |
-| Article scientifique de 8 pages | [PDF](article/OliveSmart_Article_Scientifique_FETOUAKI_RAFIK.pdf) |
-| Code modifiable dans Overleaf | [main.tex et figures](article/overleaf/) |
-| Présentation de soutenance, centrée sur 3 jours | [PowerPoint](presentation/OliveSmart_FETOUAKI_RAFIK.pptx) |
-| Synthèse des trois horizons | [Rapport de quatre pages](article/rapport_comparatif_4_pages.pdf) |
-| Contrôle des résultats | [Script de vérification](scripts/verify_results.py) |
-| Préparer la discussion scientifique | [Guide de lecture des résultats](docs/LECTURE_DES_RESULTATS.md) |
+| `GET /api/ai/models` | Modèles actifs et métadonnées |
+| `GET /api/ai/metrics/{horizon}` | Scores et temps par modèle |
+| `GET /api/ai/learning/{horizon}` | Courbes d’apprentissage |
+| `GET /api/ai/demo/replay/{horizon}` | Rejouer une prédiction historique |
 
-## Données et protocole
+Avec l’application démarrée, la commande suivante exécute les tests de bout en bout.
 
-- **NASA POWER : 13 152 journées-sites**, 2020-2025, six coordonnées régionales marocaines. Températures, humidité, vent, pression, pluie et rayonnement alimentent le calcul ET0.
-- Quatre sites de développement : Fès, Meknès, Settat et Béni Mellal. **Marrakech et Taounate sont exclus du réglage** et évalués sur le dernier bloc temporel.
-- Fenêtres de **14 jours**, cible journalière à t+h. Entrées réseau **(N, 14, 14)** : treize variables et un canal physique connu à l’origine.
-- 70/15/15 des dates uniques, ordre chronologique, purge des fenêtres traversantes. Imputation et standardisation ajustées seulement sur train. Les effectifs après purge diffèrent des pourcentages initiaux.
-- Baselines moyenne et persistance FAO-56, Random Forest, XGBoost, LightGBM, hybride FAO56-XGBoost, LSTM, GRU et CNN-LSTM.
-- Trois configurations par famille apprise. Pour chaque réseau et horizon : trois budgets **50/100/150**, Early Stopping patience 12, Adam, MSE sur cible standardisée, batch 32, shuffle=False. **81 essais DL** au total.
-- La **MAE validation choisit les modèles avant le test**. Le test est maintenant consulté : toute nouvelle décision influencée par ces scores demande une nouvelle évaluation indépendante.
-- Les trois graines sont liées aux trois configurations ; ce ne sont pas des répétitions indépendantes par configuration. Pas d’Optuna ni de walk-forward multi-campagne exécuté dans cette version.
-
-## Résultats primaires réels
-
-Candidats retenus sur validation. MAE et RMSE en mm/j, R² sans unité.
-
-| Horizon | Candidat | MAE test | RMSE test | R² test |
-|---|---|---:|---:|---:|
-| 3 jours | GRU | 0,476564 | 0,625229 | 0,841922 |
-| 7 jours | XGBoost | 0,532578 | 0,681827 | 0,812407 |
-| 14 jours | XGBoost | 0,553877 | 0,713351 | 0,794246 |
-
-Tous les modèles figurent dans les [comparaisons CSV](results/public_proxy_v1/). Un autre modèle peut obtenir une meilleure MAE test sans remplacer le candidat choisi sur validation. La différence GRU/LSTM à 3 jours est faible et ne constitue pas une preuve statistique de supériorité.
-
-### Paramètres des réseaux retenus à 3 jours
-
-| Réseau | Unités | Dropout externe | Learning rate | Poids appris | Époques exécutées / poids retenus |
-|---|---:|---:|---:|---:|---:|
-| GRU | 128 | 0,30 | 0,0001 | 59 457 | 50 / 47 |
-| LSTM | 128 | 0,30 | 0,0001 | 77 377 | 50 / 41 |
-| CNN-LSTM | 32 | 0,10 | 0,001 | 10 785 | 17 / 5 |
-
-Le Dropout est une couche séparée, pas un dropout récurrent interne. CNN-LSTM ajoute une Conv1D causale (32 filtres, noyau 3). Les réseaux utilisent Dense(32, ReLU), puis Dense(1, linéaire). Une sortie linéaire ne garantit pas une dose opérationnelle admissible.
-
-## Évaluation complémentaire 2026
-
-**2 004 journées-sites**, janvier-novembre 2026. Entrées ERA5-Seamless via Open-Meteo (température/humidité ERA5-Land, forçages ERA5). Deux références distinctes : ETc calculée sur ERA5 et 0,65 × WaPOR RET. Les modèles restent gelés, sans fit et sans nouvelle sélection.
-
-Les **27 modèles** ont reproduit chacun 100 prédictions NASA archivées à la tolérance 0,0001 mm/j. L’inférence complémentaire a eu lieu sur CPU local, après l’entraînement Colab T4. Les écarts mélangent prévision, période et fournisseur ; les délais de publication ne sont pas simulés.
-
-Les [108 lignes de scores](external_results/public_proxy_v1/external_comparison.csv), [contrôles de reproduction](external_results/public_proxy_v1/inference_reproduction_checks.csv) et prédictions des candidats sont conservés. Les rasters bruts ne sont pas versionnés ; `additional_data.py` permet leur collecte avec contrôle MD5. RET reste une référence climatique, pas une dose optimale de terrain.
-
-## Structure
-
-```text
-OliveSmart/
-├── article/                 # article PDF, synthèse et sources Overleaf
-├── notebook/                # notebooks autonomes Colab
-├── presentation/            # présentation finale
-├── data/                    # CSV réellement utilisés et provenance
-├── src/                     # collecte, pipeline, validation et rapport
-├── results/public_proxy_v1/ # métriques, partitions, historiques, 3 modèles retenus
-├── external_results/        # scores 2026 et prédictions des candidats
-├── docs/                    # versions, paramètres et empreintes
-├── scripts/                 # commandes de contrôle et entraînement
-└── tests/                   # intégrité des résultats archivés
+```powershell
+.\application\.venv\Scripts\python.exe .\application\scripts\test_end_to_end.py
 ```
 
-## Exécuter sans réentraînement
+Le dernier contrôle publié compte **12 vérifications réussies**, dont l’inférence avec les poids Kaggle aux trois horizons. [Contrats API et tests](application/README.md#contrats-principaux) · [Rapport des tests](application/verification_report.json)
 
-Le notebook pédagogique fonctionne en mode archive par défaut (`RUN_TRAINING=False`). Les données et résultats nécessaires sont embarqués : aucun téléchargement de données n’est requis pour l’analyse. Ce mode reconstruit un contrôle du prétraitement sur train mais n’entraîne aucun prédicteur.
+## Organisation du dépôt
 
-```bash
-python -m venv .venv
-# Windows : .venv\Scripts\activate
-# Linux/macOS : source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-python scripts/verify_results.py
-python -m unittest discover -s tests -v
-```
+| Chemin | Contenu |
+|---|---|
+| [`application/`](application/) | Microservices, dashboard, worker IA et configuration Compose |
+| [`kaggle/benchmark_gpu_v1/`](kaggle/benchmark_gpu_v1/) | Données météo préparées, artefacts d’inférence et résultats Kaggle |
+| [`src/`](src/) | Collecte météo, calcul FAO-56, préparation et entraînement |
+| [`notebook/`](notebook/) et [`results/`](results/) | Notebooks Colab et résultats historiques |
+| [`article/`](article/) et [`presentation/`](presentation/) | Article, sources Overleaf, PowerPoint et démonstration |
 
-## Réentraîner sur GPU
+## Documentation et citation
 
-Dans Colab : GPU T4, `RUN_TRAINING=True`, puis cellules dans l’ordre. Après modification des versions, redémarrer la session si NumPy était déjà chargé. Les sorties d’une nouvelle expérience sont séparées des archives.
-
-Pour une machine GPU compatible :
-
-```bash
-python -m pip install -r requirements-training.txt
-python scripts/train.py --horizons 3 7 14
-```
-
-Le script exige un GPU et crée un nouveau dossier. Les versions exactes d’origine figurent dans [pip_freeze.txt](docs/pip_freeze.txt). Les durées dépendent du matériel ; les budgets de recherche des familles sont différents. Sous Windows natif, utiliser Colab ou un environnement compatible GPU TensorFlow pour l’entraînement.
-
-Pour refaire le contrôle externe complet, il faut d’abord disposer des 27 poids de l’archive complète ou d’un nouveau benchmark. Le dépôt Git contient seulement les trois candidats retenus ; la commande suivante concerne une archive complète avec les neuf modèles par horizon :
-
-```bash
-python src/external_validation.py . data/external_2026/external_2026.csv external_results/nouvelle_verification
-```
-
-Les modèles `.keras` et `.joblib` du dépôt sont les artefacts de l’exécution archivée, pas des modèles agronomiques approuvés pour le terrain. Ne charger des fichiers sérialisés que depuis une source de confiance. Le script refuse d’écraser une évaluation externe terminée.
-
-## Article dans Overleaf
-
-Importer le contenu de `article/overleaf/`, conserver `figures/`, sélectionner **main.tex** puis **XeLaTeX**. Le document contient le texte justifié, les tableaux modifiables et les références liées. Le PDF issu de LaTeX peut avoir une pagination légèrement différente du PDF ReportLab initial.
-
-## Portée et état de la solution
-
-Le benchmark et l’inférence gelée sont exécutés. Le dossier d’architecture décrit des microservices envisagés ; ce dépôt ne prétend pas livrer leur déploiement, des sondes connectées ou des vannes pilotées. Avant une recommandation réelle, il faut une collecte terrain, Kc et sols contextualisés, des campagnes indépendantes, des prévisions disponibles à l’origine et une supervision agronomique.
-
-## Auteurs, sources et référence d’organisation
-
-- Oussama FETOUAKI
-- Hamza RAFIK
-
-Sources : [NASA POWER](https://power.larc.nasa.gov/), [FAO-56](https://www.fao.org/4/x0490e/x0490e00.htm), [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api), [WaPOR RET](https://developers.google.com/earth-engine/datasets/catalog/FAO_WAPOR_3_L1_RET_E). Les conditions des fournisseurs s’appliquent aux données.
-
-Le dépôt [aminebella/OliveSmart](https://github.com/aminebella/OliveSmart) a été consulté comme référence d’organisation des livrables. Il traite du rendement oléicole, un sujet distinct. Son code, ses données et ses résultats n’ont pas été copiés. Les artefacts de ce dépôt proviennent du benchmark d’irrigation préparé dans ce projet avec assistance d’outils de développement et de rédaction ; ils sont fournis pour étude et vérification, sans revendication de publication évaluée par les pairs.
-
-Compilation des sources Overleaf vérifiée localement avec Tectonic (moteur XeTeX) : 8 pages. [PDF issu du LaTeX](article/OliveSmart_Article_LaTeX.pdf).
-
-## Distribution des poids
-
-Pour garder ce dépôt léger, seuls GRU à 3 jours et XGBoost à 7/14 jours sont versionnés, avec les prétraitements. Les 54 tableaux de prédictions test/sites réservés, les partitions, tous les scores et les historiques sont conservés pour contrôler la comparaison des 27 modèles. Les autres poids et les PNG régénérables restent dans l’archive locale complète et sont exclus de Git. Le notebook affiche déjà les figures et le code permet de réentraîner les neuf familles. [Manifeste de distribution](docs/FROZEN_DISTRIBUTION.json).
+- [Notebook Kaggle](kaggle/OliveSmart_Kaggle_GPU_Light.ipynb), [protocole et sources](kaggle/SOURCES.md) et [benchmark historique Colab](docs/BENCHMARK_COLAB.md).
+- [Article scientifique du projet](article/OliveSmart_Article_Scientifique_FETOUAKI_RAFIK.pdf), [Overleaf](article/overleaf/) et [rapport de synthèse](article/rapport_comparatif_4_pages.pdf). Pour compiler l’article dans Overleaf, importer le dossier et sélectionner `main.tex` avec XeLaTeX.
+- [PowerPoint de soutenance](presentation/OliveSmart_FETOUAKI_RAFIK.pptx) et [guide de lecture des résultats](docs/LECTURE_DES_RESULTATS.md).
+- Citer **Oussama FETOUAKI et Hamza RAFIK, OliveSmart** et les fournisseurs des données réutilisées. [Métadonnées de citation](CITATION.cff) · [Attribution des données](kaggle/benchmark_gpu_v1/README.md#attribution-des-données)
