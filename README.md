@@ -35,6 +35,8 @@ Double-cliquer sur [Lancer-OliveSmart.bat](Lancer-OliveSmart.bat), ou exécuter 
 
 Dans **Tester le modèle**, choisir **7 jours**, puis cliquer sur **Exécuter l’inférence** pour rejouer une prédiction d’ETc avec XGBoost.
 
+La [vidéo de démonstration commentée](presentation/OliveSmart_Demo_DevOps.mp4) présente le benchmark, le rejeu d’une prédiction et les interfaces Consul, Prometheus et Grafana. Le [guide DevOps](application/ops/README.md) décrit aussi la configuration locale de Jenkins et SonarQube.
+
 Pour arrêter les services, exécuter `.\application\scripts\stop-local.ps1` dans un autre terminal. Les options Docker Compose et la configuration d’une clé API personnalisée sont décrites dans le [guide de l’application](application/README.md).
 
 ## Architecture
