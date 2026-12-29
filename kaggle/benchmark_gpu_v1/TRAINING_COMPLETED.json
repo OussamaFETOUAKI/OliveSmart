@@ -1,0 +1,14 @@
+{
+  "gpu": [
+    "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')",
+    "PhysicalDevice(name='/physical_device:GPU:1', device_type='GPU')"
+  ],
+  "horizons": [
+    3,
+    7,
+    14
+  ],
+  "new_run": true,
+  "field_validated": false,
+  "warning": "New benchmark; do not substitute archived scores for its measured outputs."
+}

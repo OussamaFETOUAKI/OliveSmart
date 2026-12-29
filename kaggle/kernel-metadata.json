@@ -1,0 +1,13 @@
+{
+  "id": "oussamafetouaki2/olivesmart-kaggle-gpu-light",
+  "title": "OliveSmart_Kaggle_GPU_Light",
+  "code_file": "OliveSmart_Kaggle_GPU_Light.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "oussamafetouaki2/olivesmart-multisource-weather-2020-2025"
+  ]
+}

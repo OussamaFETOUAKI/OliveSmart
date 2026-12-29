@@ -1,0 +1,150 @@
+{
+  "status": "COMPLETED",
+  "account": "oussamafetouaki2",
+  "notebook_url": "https://www.kaggle.com/code/oussamafetouaki2/olivesmart-kaggle-gpu-light/edit",
+  "dataset": "oussamafetouaki2/olivesmart-multisource-weather-2020-2025",
+  "dataset_visibility": "private",
+  "dataset_attached": true,
+  "gpu_enabled": true,
+  "internet_enabled": true,
+  "training_started": true,
+  "data_sha256": "a000974a1a94aed4ebbb8d21f5d2109723fec4c4a83bc7576aab3441f69a7ccf",
+  "accelerator": "GPU T4 x2",
+  "script_version_id": 389709360,
+  "version": 1,
+  "run_url": "https://www.kaggle.com/code/oussamafetouaki2/olivesmart-kaggle-gpu-light?scriptVersionId=389709360",
+  "tensorflow_version": "2.21.0",
+  "gpu_devices_detected": 2,
+  "dataset_rows_verified": 52608,
+  "source_payload_verified": true,
+  "dataset_sha256_verified": true,
+  "results_completed": true,
+  "runtime_seconds": 11877.7,
+  "published_directory": "kaggle/benchmark_gpu_v1",
+  "local_archive": "kaggle/outputs/OliveSmart_Kaggle_Resultats.zip",
+  "field_validated": false,
+  "selected_by_horizon": {
+    "3": {
+      "model": "LightGBM",
+      "selection_rule": "minimum validation MAE, locked before test",
+      "validation": {
+        "n": 5008,
+        "MAE": 0.44806641344198184,
+        "RMSE": 0.6131695512732411,
+        "R2": 0.8282101484374709
+      },
+      "test": {
+        "n": 5008,
+        "MAE": 0.4336932420256751,
+        "RMSE": 0.5832060194354381,
+        "R2": 0.841672534624228
+      },
+      "independent": {
+        "n": 2504,
+        "MAE": 0.4194950583477425,
+        "RMSE": 0.5404717921755091,
+        "R2": 0.8381890762579605
+      }
+    },
+    "7": {
+      "model": "XGBoost",
+      "selection_rule": "minimum validation MAE, locked before test",
+      "validation": {
+        "n": 4944,
+        "MAE": 0.45231526526038673,
+        "RMSE": 0.6125231740077295,
+        "R2": 0.8296649409571193
+      },
+      "test": {
+        "n": 4944,
+        "MAE": 0.46367765693434015,
+        "RMSE": 0.607206790980492,
+        "R2": 0.8286477666528316
+      },
+      "independent": {
+        "n": 2472,
+        "MAE": 0.46713294799469846,
+        "RMSE": 0.5827624645034396,
+        "R2": 0.812465772206457
+      }
+    },
+    "14": {
+      "model": "LightGBM",
+      "selection_rule": "minimum validation MAE, locked before test",
+      "validation": {
+        "n": 4832,
+        "MAE": 0.4566752970619717,
+        "RMSE": 0.6265918638953774,
+        "R2": 0.8240213461233323
+      },
+      "test": {
+        "n": 4832,
+        "MAE": 0.46393644327066785,
+        "RMSE": 0.612423549398868,
+        "R2": 0.8257962664877126
+      },
+      "independent": {
+        "n": 2416,
+        "MAE": 0.4914130969594894,
+        "RMSE": 0.616762487848418,
+        "R2": 0.7900273285946681
+      }
+    }
+  },
+  "integration": {
+    "origin": "KAGGLE_GPU",
+    "local_reproduction": [
+      {
+        "status": "INFERENCE_REPRODUCED",
+        "horizon_days": 3,
+        "model": "LightGBM",
+        "samples": 100,
+        "max_abs_error_mm_day": 4.440892098500626e-16,
+        "tolerance": 0.0001,
+        "field_validated": false,
+        "manifest_sha256": "93b9cbd04e6a6a1b25fca9963e0e6e593b1c29b9c022f0ca28de232f334fa495",
+        "runtime_versions": {
+          "tensorflow": "2.21.0",
+          "numpy": "2.3.5",
+          "scikit-learn": "1.6.1",
+          "xgboost": "3.0.2"
+        }
+      },
+      {
+        "status": "INFERENCE_REPRODUCED",
+        "horizon_days": 7,
+        "model": "XGBoost",
+        "samples": 100,
+        "max_abs_error_mm_day": 2.8194885253185475e-06,
+        "tolerance": 0.0001,
+        "field_validated": false,
+        "manifest_sha256": "eaf4d45cef8adfc1c894ac2b1e9245f2acdcfacc8da8f52936b286aaf07767dd",
+        "runtime_versions": {
+          "tensorflow": "2.21.0",
+          "numpy": "2.3.5",
+          "scikit-learn": "1.6.1",
+          "xgboost": "3.0.2"
+        }
+      },
+      {
+        "status": "INFERENCE_REPRODUCED",
+        "horizon_days": 14,
+        "model": "LightGBM",
+        "samples": 100,
+        "max_abs_error_mm_day": 4.440892098500626e-16,
+        "tolerance": 0.0001,
+        "field_validated": false,
+        "manifest_sha256": "10098abbe307da5119a7d242130f335f3d95c6fefa8b2061f2e4560d1145be3b",
+        "runtime_versions": {
+          "tensorflow": "2.21.0",
+          "numpy": "2.3.5",
+          "scikit-learn": "1.6.1",
+          "xgboost": "3.0.2"
+        }
+      }
+    ],
+    "end_to_end_checks_passed": 12,
+    "verified_at": "2026-12-29T05:35:13.062928+00:00",
+    "report": "application/verification_report.json"
+  }
+}

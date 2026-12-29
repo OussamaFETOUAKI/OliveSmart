@@ -1,0 +1,6 @@
+{
+  "chosen_on_validation": {
+    "regression": "LightGBM"
+  },
+  "rows": 36
+}

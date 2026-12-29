@@ -1,0 +1,16 @@
+{
+  "status": "INFERENCE_REPRODUCED",
+  "horizon_days": 3,
+  "model": "LightGBM",
+  "samples": 100,
+  "max_abs_error_mm_day": 4.440892098500626e-16,
+  "tolerance": 0.0001,
+  "field_validated": false,
+  "manifest_sha256": "93b9cbd04e6a6a1b25fca9963e0e6e593b1c29b9c022f0ca28de232f334fa495",
+  "runtime_versions": {
+    "tensorflow": "2.21.0",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.0.2"
+  }
+}

@@ -1,0 +1,7 @@
+.git
+**/target
+**/.venv
+**/__pycache__
+application/runtime
+olivesmart_irrigation_execution
+*.zip

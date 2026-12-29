@@ -1,0 +1,37 @@
+{
+  "rows": 52608,
+  "sites": 12,
+  "provider_series": 24,
+  "sources": [
+    "era5_seamless",
+    "nasa_power"
+  ],
+  "data_sha256": "a000974a1a94aed4ebbb8d21f5d2109723fec4c4a83bc7576aab3441f69a7ccf",
+  "missing_targets": 0,
+  "independent_sites": [
+    "meteo_chefchaouen",
+    "meteo_essaouira",
+    "meteo_marrakech",
+    "meteo_taounate"
+  ],
+  "partitions": {
+    "3": {
+      "train": 24288,
+      "validation": 5008,
+      "test": 5008,
+      "independent": 2504
+    },
+    "7": {
+      "train": 24224,
+      "validation": 4944,
+      "test": 4944,
+      "independent": 2472
+    },
+    "14": {
+      "train": 24112,
+      "validation": 4832,
+      "test": 4832,
+      "independent": 2416
+    }
+  }
+}

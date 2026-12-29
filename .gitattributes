@@ -1,0 +1,3 @@
+# These files are verified byte for byte when the published model bundles load.
+kaggle/benchmark_gpu_v1/data/observations_multisource.csv -text
+kaggle/benchmark_gpu_v1/model-registry/** -text

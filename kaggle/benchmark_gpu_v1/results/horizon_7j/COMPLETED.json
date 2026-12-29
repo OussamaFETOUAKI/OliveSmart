@@ -1,0 +1,6 @@
+{
+  "chosen_on_validation": {
+    "regression": "XGBoost"
+  },
+  "rows": 36
+}

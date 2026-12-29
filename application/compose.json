@@ -1,0 +1,303 @@
+{
+  "name": "olivesmart",
+  "services": {
+    "weather-db": {
+      "image": "postgres:17-alpine",
+      "environment": {
+        "POSTGRES_DB": "weather",
+        "POSTGRES_USER": "olive",
+        "POSTGRES_PASSWORD": "${DB_PASSWORD:?Set DB_PASSWORD in your environment}"
+      },
+      "volumes": [
+        "weather-db:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U olive -d weather"
+        ],
+        "interval": "5s",
+        "timeout": "3s",
+        "retries": 15
+      }
+    },
+    "weather-data-service": {
+      "build": {
+        "context": "..",
+        "dockerfile": "application/backend/Dockerfile",
+        "args": {
+          "SERVICE": "weather-data-service"
+        }
+      },
+      "environment": {
+        "APP_API_KEY": "${APP_API_KEY:?Set APP_API_KEY in your environment}",
+        "PORT": "8081",
+        "WORKER_URL": "http://ai-worker:8090",
+        "WEATHER_URL": "http://weather-data-service:8081",
+        "SOIL_URL": "http://soil-sensor-service:8082",
+        "BALANCE_URL": "http://water-balance-service:8083",
+        "RECOMMENDATION_URL": "http://irrigation-recommendation-service:8084",
+        "TRACKING_URL": "http://irrigation-tracking-service:8085",
+        "DB_URL": "jdbc:postgresql://weather-db:5432/weather",
+        "DB_USER": "olive",
+        "DB_PASSWORD": "${DB_PASSWORD}",
+        "BIND_ADDRESS": "0.0.0.0"
+      },
+      "restart": "unless-stopped",
+      "depends_on": {
+        "weather-db": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "soil-db": {
+      "image": "postgres:17-alpine",
+      "environment": {
+        "POSTGRES_DB": "soil",
+        "POSTGRES_USER": "olive",
+        "POSTGRES_PASSWORD": "${DB_PASSWORD:?Set DB_PASSWORD in your environment}"
+      },
+      "volumes": [
+        "soil-db:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U olive -d soil"
+        ],
+        "interval": "5s",
+        "timeout": "3s",
+        "retries": 15
+      }
+    },
+    "soil-sensor-service": {
+      "build": {
+        "context": "..",
+        "dockerfile": "application/backend/Dockerfile",
+        "args": {
+          "SERVICE": "soil-sensor-service"
+        }
+      },
+      "environment": {
+        "APP_API_KEY": "${APP_API_KEY:?Set APP_API_KEY in your environment}",
+        "PORT": "8082",
+        "WORKER_URL": "http://ai-worker:8090",
+        "WEATHER_URL": "http://weather-data-service:8081",
+        "SOIL_URL": "http://soil-sensor-service:8082",
+        "BALANCE_URL": "http://water-balance-service:8083",
+        "RECOMMENDATION_URL": "http://irrigation-recommendation-service:8084",
+        "TRACKING_URL": "http://irrigation-tracking-service:8085",
+        "DB_URL": "jdbc:postgresql://soil-db:5432/soil",
+        "DB_USER": "olive",
+        "DB_PASSWORD": "${DB_PASSWORD}",
+        "BIND_ADDRESS": "0.0.0.0"
+      },
+      "restart": "unless-stopped",
+      "depends_on": {
+        "soil-db": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "balance-db": {
+      "image": "postgres:17-alpine",
+      "environment": {
+        "POSTGRES_DB": "balance",
+        "POSTGRES_USER": "olive",
+        "POSTGRES_PASSWORD": "${DB_PASSWORD:?Set DB_PASSWORD in your environment}"
+      },
+      "volumes": [
+        "balance-db:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U olive -d balance"
+        ],
+        "interval": "5s",
+        "timeout": "3s",
+        "retries": 15
+      }
+    },
+    "water-balance-service": {
+      "build": {
+        "context": "..",
+        "dockerfile": "application/backend/Dockerfile",
+        "args": {
+          "SERVICE": "water-balance-service"
+        }
+      },
+      "environment": {
+        "APP_API_KEY": "${APP_API_KEY:?Set APP_API_KEY in your environment}",
+        "PORT": "8083",
+        "WORKER_URL": "http://ai-worker:8090",
+        "WEATHER_URL": "http://weather-data-service:8081",
+        "SOIL_URL": "http://soil-sensor-service:8082",
+        "BALANCE_URL": "http://water-balance-service:8083",
+        "RECOMMENDATION_URL": "http://irrigation-recommendation-service:8084",
+        "TRACKING_URL": "http://irrigation-tracking-service:8085",
+        "DB_URL": "jdbc:postgresql://balance-db:5432/balance",
+        "DB_USER": "olive",
+        "DB_PASSWORD": "${DB_PASSWORD}",
+        "BIND_ADDRESS": "0.0.0.0"
+      },
+      "restart": "unless-stopped",
+      "depends_on": {
+        "balance-db": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "recommendation-db": {
+      "image": "postgres:17-alpine",
+      "environment": {
+        "POSTGRES_DB": "recommendation",
+        "POSTGRES_USER": "olive",
+        "POSTGRES_PASSWORD": "${DB_PASSWORD:?Set DB_PASSWORD in your environment}"
+      },
+      "volumes": [
+        "recommendation-db:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U olive -d recommendation"
+        ],
+        "interval": "5s",
+        "timeout": "3s",
+        "retries": 15
+      }
+    },
+    "irrigation-recommendation-service": {
+      "build": {
+        "context": "..",
+        "dockerfile": "application/backend/Dockerfile",
+        "args": {
+          "SERVICE": "irrigation-recommendation-service"
+        }
+      },
+      "environment": {
+        "APP_API_KEY": "${APP_API_KEY:?Set APP_API_KEY in your environment}",
+        "PORT": "8084",
+        "WORKER_URL": "http://ai-worker:8090",
+        "WEATHER_URL": "http://weather-data-service:8081",
+        "SOIL_URL": "http://soil-sensor-service:8082",
+        "BALANCE_URL": "http://water-balance-service:8083",
+        "RECOMMENDATION_URL": "http://irrigation-recommendation-service:8084",
+        "TRACKING_URL": "http://irrigation-tracking-service:8085",
+        "DB_URL": "jdbc:postgresql://recommendation-db:5432/recommendation",
+        "DB_USER": "olive",
+        "DB_PASSWORD": "${DB_PASSWORD}",
+        "BIND_ADDRESS": "0.0.0.0"
+      },
+      "restart": "unless-stopped",
+      "depends_on": {
+        "recommendation-db": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "tracking-db": {
+      "image": "postgres:17-alpine",
+      "environment": {
+        "POSTGRES_DB": "tracking",
+        "POSTGRES_USER": "olive",
+        "POSTGRES_PASSWORD": "${DB_PASSWORD:?Set DB_PASSWORD in your environment}"
+      },
+      "volumes": [
+        "tracking-db:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U olive -d tracking"
+        ],
+        "interval": "5s",
+        "timeout": "3s",
+        "retries": 15
+      }
+    },
+    "irrigation-tracking-service": {
+      "build": {
+        "context": "..",
+        "dockerfile": "application/backend/Dockerfile",
+        "args": {
+          "SERVICE": "irrigation-tracking-service"
+        }
+      },
+      "environment": {
+        "APP_API_KEY": "${APP_API_KEY:?Set APP_API_KEY in your environment}",
+        "PORT": "8085",
+        "WORKER_URL": "http://ai-worker:8090",
+        "WEATHER_URL": "http://weather-data-service:8081",
+        "SOIL_URL": "http://soil-sensor-service:8082",
+        "BALANCE_URL": "http://water-balance-service:8083",
+        "RECOMMENDATION_URL": "http://irrigation-recommendation-service:8084",
+        "TRACKING_URL": "http://irrigation-tracking-service:8085",
+        "DB_URL": "jdbc:postgresql://tracking-db:5432/tracking",
+        "DB_USER": "olive",
+        "DB_PASSWORD": "${DB_PASSWORD}",
+        "BIND_ADDRESS": "0.0.0.0"
+      },
+      "restart": "unless-stopped",
+      "depends_on": {
+        "tracking-db": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "api-gateway": {
+      "build": {
+        "context": "..",
+        "dockerfile": "application/backend/Dockerfile",
+        "args": {
+          "SERVICE": "api-gateway"
+        }
+      },
+      "environment": {
+        "APP_API_KEY": "${APP_API_KEY:?Set APP_API_KEY in your environment}",
+        "PORT": "8080",
+        "WORKER_URL": "http://ai-worker:8090",
+        "WEATHER_URL": "http://weather-data-service:8081",
+        "SOIL_URL": "http://soil-sensor-service:8082",
+        "BALANCE_URL": "http://water-balance-service:8083",
+        "RECOMMENDATION_URL": "http://irrigation-recommendation-service:8084",
+        "TRACKING_URL": "http://irrigation-tracking-service:8085",
+        "DB_URL": "jdbc:h2:mem:gateway",
+        "BIND_ADDRESS": "0.0.0.0"
+      },
+      "restart": "unless-stopped",
+      "ports": [
+        "127.0.0.1:8080:8080"
+      ]
+    },
+    "ai-worker": {
+      "build": {
+        "context": "..",
+        "dockerfile": "application/ai-worker/Dockerfile"
+      },
+      "environment": {
+        "APP_API_KEY": "${APP_API_KEY}",
+        "MODEL_REGISTRY": "/models",
+        "BENCHMARK_RESULTS": "/results",
+        "BENCHMARK_DATA": "/data/observations_multisource.csv",
+        "WEATHER_CACHE": "/cache"
+      },
+      "volumes": [
+        "../kaggle/benchmark_gpu_v1/model-registry:/models:ro",
+        "../kaggle/benchmark_gpu_v1/results:/results:ro",
+        "../kaggle/benchmark_gpu_v1/data:/data:ro",
+        "worker-cache:/cache"
+      ],
+      "restart": "unless-stopped"
+    }
+  },
+  "volumes": {
+    "weather-db": {},
+    "soil-db": {},
+    "balance-db": {},
+    "recommendation-db": {},
+    "tracking-db": {},
+    "worker-cache": {}
+  }
+}

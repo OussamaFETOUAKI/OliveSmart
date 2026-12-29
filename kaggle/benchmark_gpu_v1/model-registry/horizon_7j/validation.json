@@ -1,0 +1,16 @@
+{
+  "status": "INFERENCE_REPRODUCED",
+  "horizon_days": 7,
+  "model": "XGBoost",
+  "samples": 100,
+  "max_abs_error_mm_day": 2.8194885253185475e-06,
+  "tolerance": 0.0001,
+  "field_validated": false,
+  "manifest_sha256": "eaf4d45cef8adfc1c894ac2b1e9245f2acdcfacc8da8f52936b286aaf07767dd",
+  "runtime_versions": {
+    "tensorflow": "2.21.0",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.0.2"
+  }
+}

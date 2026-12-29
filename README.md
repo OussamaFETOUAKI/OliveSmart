@@ -2,9 +2,23 @@
 
 **[Oussama FETOUAKI](https://github.com/OussamaFETOUAKI) et [Hamza RAFIK](https://github.com/hamza-rafik)**
 
+- [Application Spring Boot et installation](application/README.md)
+- [Lanceur Windows](Lancer-OliveSmart.bat) et [vidéo de démonstration MP4](presentation/OliveSmart_Demonstration.mp4)
+- [Résultats, graphiques et modèles Kaggle](kaggle/benchmark_gpu_v1/README.md) et [notebook Kaggle](kaggle/OliveSmart_Kaggle_GPU_Light.ipynb)
+
+### Résultats Kaggle sur le test
+
+La campagne GPU a traité 52 608 observations issues de 12 sites météo. Le modèle de chaque horizon a été choisi sur la MAE de validation.
+
+| Horizon | Modèle retenu | MAE (mm/j) | RMSE (mm/j) | R² |
+|---|---|---:|---:|---:|
+| 3 jours | LightGBM | 0,434 | 0,583 | 0,842 |
+| 7 jours | XGBoost | 0,464 | 0,607 | 0,829 |
+| 14 jours | LightGBM | 0,464 | 0,612 | 0,826 |
+
 Projet pédagogique de prévision de l’ETc à **3, 7 et 14 jours**, avec comparaison de modèles classiques, temporels et hybrides. Le dépôt contient le code, les données, les modèles entraînés, les résultats, le notebook, la présentation et l’article avec son code Overleaf.
 
-> La météo est réelle. La cible est un **proxy ETc = 0,65 × ET0 FAO-56**, avec Kc constant supposé. Elle ne représente pas une dose optimale mesurée. Les six sites sont des points de grille météo, pas des parcelles d’oliviers observées. Aucun gain d’eau ni effet sur le rendement n’est démontré.
+> La météo est réelle. La cible est un **proxy ETc = 0,65 × ET0 FAO-56**, avec Kc constant supposé. La validation d’une dose d’irrigation, d’une économie d’eau ou d’un effet sur le rendement nécessite des mesures de parcelles. Les sections historiques ci-dessous décrivent le benchmark précédent à six sites météo.
 
 ## Lire le projet
 

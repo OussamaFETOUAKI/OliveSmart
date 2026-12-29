@@ -25,3 +25,12 @@ results/**/*.keras
 !results/public_proxy_v1/horizon_7j/regression/XGBoost.joblib
 !results/public_proxy_v1/horizon_14j/regression/XGBoost.joblib
 external_results/**/*.png
+**/target/
+application/.venv/
+application/runtime/
+application/model-registry/
+kaggle/payload/
+kaggle/outputs/
+data/multisource/
+*.pid
+application/active-run.json

@@ -1,0 +1,246 @@
+{
+  "sites": 12,
+  "rows": 52608,
+  "start": "20200101",
+  "end": "20251231",
+  "table_sha256": "a000974a1a94aed4ebbb8d21f5d2109723fec4c4a83bc7576aab3441f69a7ccf",
+  "sources": [
+    "NASA POWER",
+    "ERA5-Seamless via Open-Meteo"
+  ],
+  "era5": [
+    {
+      "site": "meteo_fes",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.04&longitude=-5.0&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "b935d120b155d33bdffa92355e97aadd3116566fb5354ee18b7ac74920d89eaf",
+      "grid_latitude": 34.0,
+      "grid_longitude": -5.0,
+      "assumed_elevation_m": 400,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_meknes",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.89&longitude=-5.55&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "129739b0b5b2589636de908a3814736517061763bf440e45c374c5eeb9486f24",
+      "grid_latitude": 33.9,
+      "grid_longitude": -5.5,
+      "assumed_elevation_m": 550,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_settat",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.0&longitude=-7.62&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "4c0928c03ed9a45bef6296733f26fd855b3a29ca214fae61e04763519395c5d7",
+      "grid_latitude": 33.0,
+      "grid_longitude": -7.599991,
+      "assumed_elevation_m": 370,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_marrakech",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.63&longitude=-8.0&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "78834c55fea5240bae29b796ea4753ceebe90f3458e1391c8fc81f303cf49c0f",
+      "grid_latitude": 31.599998,
+      "grid_longitude": -8.0,
+      "assumed_elevation_m": 470,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_beni_mellal",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.34&longitude=-6.36&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "f7ff3fba1b5a0f558085e9089b86ac1831adeaadb2b90cc90912ffe0a6652809",
+      "grid_latitude": 32.4,
+      "grid_longitude": -6.399994,
+      "assumed_elevation_m": 620,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_taounate",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.54&longitude=-4.64&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "eb198a7d0f9d021798280ff38892e88fc16de695887543de4e912f39b3e93638",
+      "grid_latitude": 34.5,
+      "grid_longitude": -4.599991,
+      "assumed_elevation_m": 580,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_oujda",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.68&longitude=-1.91&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "7fb89c05797fb479b1904355681f334c41419005ae302df6ae8b3e9f1a7cc45f",
+      "grid_latitude": 34.700005,
+      "grid_longitude": -1.8999939,
+      "assumed_elevation_m": 550,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_taza",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.21&longitude=-4.01&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "bfbe973c8e69ee9d81323c99e634263affded9cc9dbf84ded0827d8a2496d1fe",
+      "grid_latitude": 34.200005,
+      "grid_longitude": -4.0,
+      "assumed_elevation_m": 510,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_essaouira",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.51&longitude=-9.77&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "a31cd400b5094fad56951cae2a721477968a71a3100dbff5671d8e096e18df18",
+      "grid_latitude": 31.5,
+      "grid_longitude": -9.699997,
+      "assumed_elevation_m": 20,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_agadir",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=30.42&longitude=-9.6&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "fd4a1a9e85de513df8ffd8e8d031e070f9438e1376af8ff91b19b562156d4105",
+      "grid_latitude": 30.300003,
+      "grid_longitude": -9.599991,
+      "assumed_elevation_m": 30,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_errachidia",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.93&longitude=-4.42&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "be073a3c830bad4a6b62779ec187438fefbcff8a58c05367b633e8ef395d6ec0",
+      "grid_latitude": 31.900002,
+      "grid_longitude": -4.399994,
+      "assumed_elevation_m": 1030,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    },
+    {
+      "site": "meteo_chefchaouen",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.17&longitude=-5.27&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean%2Ctemperature_2m_min%2Ctemperature_2m_max%2Crelative_humidity_2m_mean%2Csurface_pressure_mean%2Cwind_speed_10m_mean%2Cprecipitation_sum%2Cshortwave_radiation_sum&models=era5_seamless&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "615434eb57006cf659df266188d643689160251894c972b755327d537e68145c",
+      "grid_latitude": 35.200005,
+      "grid_longitude": -5.300003,
+      "assumed_elevation_m": 560,
+      "units": {
+        "time": "iso8601",
+        "temperature_2m_mean": "\u00b0C",
+        "temperature_2m_min": "\u00b0C",
+        "temperature_2m_max": "\u00b0C",
+        "relative_humidity_2m_mean": "%",
+        "surface_pressure_mean": "hPa",
+        "wind_speed_10m_mean": "m/s",
+        "precipitation_sum": "mm",
+        "shortwave_radiation_sum": "MJ/m\u00b2"
+      }
+    }
+  ],
+  "nasa_provenance": "nasa/provenance.json",
+  "target": "ETc proxy = 0.65 * FAO-56 ET0, not irrigation ground truth",
+  "pooling": "Same site IDs held out across both sources; providers are correlated. Never randomly split provider rows.",
+  "soilgrids": "Not collected: REST service paused; no invented soil measurements",
+  "wapor": "2026 reference kept for external descriptive evaluation only; not a soil/irrigation label"
+}

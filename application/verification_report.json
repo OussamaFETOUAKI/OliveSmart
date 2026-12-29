@@ -1,0 +1,24 @@
+{
+  "status": "PASSED",
+  "at": "2026-12-29T11:27:41.582952+00:00",
+  "checks": [
+    "Gateway rejects unauthenticated requests",
+    "3-day actual weights: gateway to worker inference and metrics",
+    "7-day actual weights: gateway to worker inference and metrics",
+    "14-day actual weights: gateway to worker inference and metrics",
+    "Unsupported horizon rejected",
+    "Stale real weather is blocked",
+    "Duplicated dates are blocked",
+    "Incoherent weather values are blocked",
+    "Missing field data blocks advice, persisted through recommendation service",
+    "Unapproved agronomic profile blocks advice",
+    "Physical balance preserves units and mass accounting",
+    "Tracking persistence: retries deduplicated and conflicting reuse rejected"
+  ],
+  "count": 12,
+  "training_performed": false,
+  "field_validated": false,
+  "fixture_parcel": "integration_test_af2834a73d",
+  "scope": "Local H2 services, gateway, actual model inference",
+  "model_origin": "KAGGLE_GPU"
+}
