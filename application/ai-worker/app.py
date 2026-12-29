@@ -4,11 +4,13 @@ import sys
 import secrets
 from datetime import datetime, timezone
 from pathlib import Path
+from time import perf_counter
 from typing import Literal
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
 from pydantic import BaseModel, Field
 from engine import Engine
 
@@ -24,15 +26,38 @@ DEFAULT_DATA = (PUBLISHED / 'data/observations_multisource.csv' if PUBLISHED.is_
 engine = Engine(os.getenv('MODEL_REGISTRY', active.get('registry', str(REGISTRY))), require_validation=True)
 RESULTS = Path(os.getenv('BENCHMARK_RESULTS', active.get('results', str(DEFAULT_RESULTS))))
 app = FastAPI(title='OliveSmart inference', version='1.0.0')
+REQUESTS = Counter('olivesmart_worker_http_requests', 'Worker HTTP requests', ['method', 'route', 'status'])
+LATENCY = Histogram('olivesmart_worker_http_request_duration_seconds', 'Worker HTTP duration', ['method', 'route'])
 
 
 @app.middleware('http')
 async def api_key(request: Request, call_next):
-    if request.url.path not in {'/health', '/docs', '/openapi.json'}:
+    if request.url.path not in {'/health', '/docs', '/openapi.json', '/metrics'}:
         if not secrets.compare_digest(request.headers.get('X-API-Key', ''),
                                       os.getenv('APP_API_KEY', 'development-only-change-me')):
             return JSONResponse({'error': 'API key required'}, status_code=401)
     return await call_next(request)
+
+
+@app.middleware('http')
+async def observe(request: Request, call_next):
+    if request.url.path == '/metrics':
+        return await call_next(request)
+    started = perf_counter()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        route = getattr(request.scope.get('route'), 'path', 'unmatched')
+        REQUESTS.labels(request.method, route, str(status)).inc()
+        LATENCY.labels(request.method, route).observe(perf_counter() - started)
+
+
+@app.get('/metrics', include_in_schema=False)
+def prometheus_metrics():
+    return Response(generate_latest(), headers={'Content-Type': CONTENT_TYPE_LATEST})
 
 
 class PredictRequest(BaseModel):

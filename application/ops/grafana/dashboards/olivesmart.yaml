@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: OliveSmart
+    folder: OliveSmart
+    options:
+      path: /opt/olive/dashboard.json
